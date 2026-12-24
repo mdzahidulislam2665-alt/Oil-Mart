@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oil Mart Admin</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:20px;
+ background:#080f1e;color:white;
+ font-family:Arial,sans-serif;
+}
+h2{color:#00e5a0;text-align:center}
+.stats{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:12px;margin:20px 0;
+}
+.box{
+ background:#15243a;padding:20px;
+ border-radius:12px;text-align:center;
+}
+.number{font-size:28px;color:#00e5a0}
+.order{
+ background:#15243a;padding:16px;
+ margin:12px 0;border-radius:12px;
+ border:1px solid #263b55;
+}
+button{
+ padding:10px 14px;border:0;
+ border-radius:7px;background:#00d995;
+ font-weight:bold;margin:5px 3px;
+}
+.delete{background:#ff5263;color:white}
+select{
+ padding:8px;border-radius:7px;
+}
+</style>
+</head>
+<body>
+
+<h2>🛡️ Oil Mart Admin</h2>
+
+<div class="stats">
+ <div class="box">
+  <div class="number" id="total">0</div>
+  Total Orders
+ </div>
+ <div class="box">
+  <div class="number" id="pending">0</div>
+  Pending Orders
+ </div>
+</div>
+
+<h3>Customer Orders</h3>
+<div id="orders"></div>
+
+<script>
+function render(){
+
+let data=JSON.parse(
+localStorage.getItem("oilMartOrders")||"[]"
+);
+
+document.getElementById("total").innerText=data.length;
+
+document.getElementById("pending").innerText=
+data.filter(x=>x.status==="Pending").length;
+
+let container=document.getElementById("orders");
+
+if(!data.length){
+container.innerHTML="<p>No orders found.</p>";
+return;
+}
+
+container.innerHTML=data.map(o=>`
+<div class="order">
+<h3>${safe(o.name)}</h3>
+<p>Phone: ${safe(o.phone)}</p>
+<p>Address: ${safe(o.address)}</p>
+<p>Fuel: ${safe(o.fuel)}</p>
+<p>Quantity: ${safe(o.liter)} Liter</p>
+<p>Date: ${safe(o.date)}</p>
+
+<p>Status:
+<select onchange="updateStatus(${Number(o.id)},this.value)">
+<option ${o.status==="Pending"?"selected":""}>Pending</option>
+<option ${o.status==="Confirmed"?"selected":""}>Confirmed</option>
+<option ${o.status==="Delivered"?"selected":""}>Delivered</option>
+</select>
+</p>
+
+<button class="delete"
+onclick="removeOrder(${Number(o.id)})">
+Delete Order
+</button>
+</div>
+`).join("");
+}
+
+function safe(value){
+let el=document.createElement("span");
+el.textContent=String(value??"");
+return el.innerHTML;
+}
+
+function updateStatus(id,status){
+let data=JSON.parse(localStorage.getItem("oilMartOrders")||"[]");
+data=data.map(o=>o.id===id?{...o,status}:o);
+localStorage.setItem("oilMartOrders",JSON.stringify(data));
+render();
+}
+
+function removeOrder(id){
+if(!confirm("Delete this order?"))return;
+let data=JSON.parse(localStorage.getItem("oilMartOrders")||"[]");
+data=data.filter(o=>o.id!==id);
+localStorage.setItem("oilMartOrders",JSON.stringify(data));
+render();
+}
+
+render();
+</script>
+
+</body>
+</html>
