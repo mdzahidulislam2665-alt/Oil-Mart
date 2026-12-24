@@ -4,89 +4,103 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Oil Mart - Order</title>
+<title>Oil Mart Order</title>
 <style>
 *{box-sizing:border-box}
 body{
-  margin:0;padding:20px;
-  background:#080f1e;color:white;
-  font-family:Arial,sans-serif;
+ margin:0;padding:20px;
+ background:#080f1e;color:white;
+ font-family:Arial,sans-serif;
 }
 .container{
-  max-width:450px;margin:25px auto;
-  background:#15243a;padding:22px;
-  border-radius:18px;
+ max-width:450px;margin:20px auto;
+ background:#15243a;padding:22px;
+ border-radius:18px;
 }
 h2{text-align:center;color:#00e5a0}
+label{display:block;margin-top:14px}
 input,select{
-  width:100%;padding:13px;
-  margin:9px 0 16px;
-  border:1px solid #34465e;
-  border-radius:9px;
-  background:#0b1729;color:white;
+ width:100%;padding:13px;margin-top:7px;
+ background:#0b1729;color:white;
+ border:1px solid #34465e;border-radius:9px;
 }
-label{font-size:14px}
 button{
-  width:100%;padding:14px;
-  background:#00d995;border:0;
-  border-radius:9px;font-weight:bold;
+ width:100%;padding:14px;margin-top:20px;
+ background:#00d995;color:#061326;
+ border:0;border-radius:9px;font-weight:bold;
 }
-#total{
-  color:#00e5a0;font-size:20px;
-  margin:15px 0;
-}
+#result{margin-top:15px;color:#00e5a0}
 </style>
 </head>
 <body>
 
 <div class="container">
-<h2>🛢️ Oil Mart Order</h2>
+<h2>🛒 Place Your Order</h2>
 
 <form id="orderForm">
+
 <label>Customer Name</label>
-<input id="name" required placeholder="Your name">
+<input id="name" required>
 
 <label>Mobile Number</label>
-<input id="phone" type="tel" required placeholder="01XXXXXXXXX">
+<input id="phone" type="tel" required>
 
 <label>Delivery Address</label>
-<input id="address" required placeholder="Your address">
+<input id="address" required>
 
 <label>Select Fuel</label>
 <select id="fuel">
-<option value="Petrol">Petrol</option>
-<option value="Octane">Octane</option>
-<option value="Diesel">Diesel</option>
+<option>Petrol</option>
+<option>Octane</option>
+<option>Diesel</option>
 </select>
 
 <label>Quantity (Liter)</label>
-<input id="liter" type="number" min="1" required placeholder="Enter liters">
+<input id="liter" type="number" min="1" required>
 
-<div id="total">Total: Price to be confirmed</div>
-
-<button type="submit">Confirm Order</button>
+<button type="submit">Save Order</button>
 </form>
+
+<div id="result"></div>
+
+<button onclick="location.href='index.html'">
+Back to Home
+</button>
 </div>
 
 <script>
-document.getElementById("orderForm").onsubmit=function(e){
- e.preventDefault();
+document.getElementById("orderForm")
+.addEventListener("submit",function(e){
 
- const order={
-  name:document.getElementById("name").value,
-  phone:document.getElementById("phone").value,
-  address:document.getElementById("address").value,
-  fuel:document.getElementById("fuel").value,
-  liter:document.getElementById("liter").value
- };
+e.preventDefault();
 
- alert("Order information submitted locally!\n"+
- "Customer: "+order.name+
- "\nFuel: "+order.fuel+
- "\nQuantity: "+order.liter+" Liter"+
- "\nPrice will be confirmed.");
-
+const order={
+id:Date.now(),
+name:document.getElementById("name").value,
+phone:document.getElementById("phone").value,
+address:document.getElementById("address").value,
+fuel:document.getElementById("fuel").value,
+liter:document.getElementById("liter").value,
+date:new Date().toLocaleString(),
+status:"Pending"
 };
+
+let orders=JSON.parse(
+localStorage.getItem("oilMartOrders")||"[]"
+);
+
+orders.push(order);
+
+localStorage.setItem(
+"oilMartOrders",JSON.stringify(orders)
+);
+
+document.getElementById("result").innerText=
+"Order saved successfully!";
+
+this.reset();
+
+});
 </script>
 
 </body>
