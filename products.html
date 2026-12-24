@@ -4,96 +4,215 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Oil Mart Products</title>
+<meta name="theme-color" content="#071b16">
+<title>Oil Mart - Products</title>
 
 <style>
 *{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 body{
-  font-family:Arial,sans-serif;
-  background:#080f1e;
-  color:white;
-  padding:20px;
+    font-family:Arial,sans-serif;
+    background:#071b16;
+    color:white;
+    padding:18px;
+}
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:22px;
+}
+.logo{
+    font-size:25px;
+    font-weight:bold;
+    color:#19d99a;
+}
+.cart{
+    background:#123b2e;
+    padding:10px 15px;
+    border-radius:12px;
+    color:#19d99a;
 }
 h2{
-  text-align:center;
-  margin:20px 0;
-  color:#00e5a0;
+    margin-bottom:8px;
+}
+.subtitle{
+    color:#a8bdb5;
+    margin-bottom:22px;
+    font-size:14px;
+}
+.search{
+    width:100%;
+    padding:14px;
+    border-radius:12px;
+    border:none;
+    outline:none;
+    margin-bottom:20px;
+    background:#132b24;
+    color:white;
+    font-size:15px;
 }
 .products{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:15px;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
 }
-.card{
-  background:#15243a;
-  border-radius:15px;
-  padding:12px;
-  text-align:center;
-  border:1px solid #263b55;
+.product{
+    background:#102820;
+    border:1px solid #1b4939;
+    border-radius:17px;
+    overflow:hidden;
+    transition:.3s;
+    animation:show .5s ease;
 }
-.card img{
-  width:100%;
-  height:115px;
-  object-fit:cover;
-  border-radius:10px;
+.product:hover{
+    transform:translateY(-5px);
 }
-.card h3{
-  margin:12px 0;
+.product img{
+    width:100%;
+    height:125px;
+    object-fit:cover;
+}
+.details{
+    padding:12px;
+}
+.details h3{
+    font-size:17px;
+    margin-bottom:7px;
 }
 .price{
-  color:#00e5a0;
-  font-size:17px;
-  font-weight:bold;
-  margin-bottom:12px;
+    color:#19d99a;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+input[type=number]{
+    width:100%;
+    padding:9px;
+    background:#071b16;
+    color:white;
+    border:1px solid #285542;
+    border-radius:8px;
+    margin-bottom:10px;
 }
 button{
-  background:#00d995;
-  color:#061326;
-  border:0;
-  padding:10px;
-  border-radius:8px;
-  width:100%;
-  font-weight:bold;
+    width:100%;
+    padding:11px;
+    background:#19d99a;
+    color:#062016;
+    border:none;
+    border-radius:9px;
+    font-weight:bold;
+    cursor:pointer;
+}
+button:active{
+    transform:scale(.96);
+}
+.empty{
+    text-align:center;
+    color:#a8bdb5;
+    grid-column:span 2;
+}
+@keyframes show{
+    from{opacity:0;transform:translateY(15px)}
+    to{opacity:1;transform:translateY(0)}
 }
 </style>
 </head>
 
 <body>
 
-<h2>🛢️ Oil Mart Products</h2>
+<header>
+    <div class="logo">🛢️ Oil Mart</div>
+    <div class="cart">🛒 Cart: <span id="cartCount">0</span></div>
+</header>
 
-<div class="products">
+<h2>Our Products</h2>
+<p class="subtitle">আপনার প্রয়োজনীয় জ্বালানি পণ্য বেছে নিন</p>
 
-<div class="card">
-<img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=500" alt="Petrol">
+<input class="search" type="search"
+id="search" placeholder="🔍 পণ্য খুঁজুন..."
+oninput="searchProducts()">
+
+<div class="products" id="products">
+
+<div class="product" data-name="petrol">
+<img src="https://images.unsplash.com/photo-1542362567-b07e54358753?w=500" alt="Petrol">
+<div class="details">
 <h3>Petrol</h3>
-<div class="price">দাম: নির্ধারিত হবে</div>
-<button onclick="order('Petrol')">অর্ডার করুন</button>
+<p class="price">৳ [দাম] / লিটার</p>
+<input type="number" min="1" value="1" id="qty1">
+<button onclick="addCart('Petrol','qty1')">Add to Cart</button>
+</div>
 </div>
 
-<div class="card">
+<div class="product" data-name="octane">
 <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=500" alt="Octane">
+<div class="details">
 <h3>Octane</h3>
-<div class="price">দাম: নির্ধারিত হবে</div>
-<button onclick="order('Octane')">অর্ডার করুন</button>
+<p class="price">৳ [দাম] / লিটার</p>
+<input type="number" min="1" value="1" id="qty2">
+<button onclick="addCart('Octane','qty2')">Add to Cart</button>
+</div>
 </div>
 
-<div class="card">
-<img src="https://images.unsplash.com/photo-1517673132405-a56a62b18caf?w=500" alt="Diesel">
+<div class="product" data-name="diesel">
+<img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=500" alt="Diesel">
+<div class="details">
 <h3>Diesel</h3>
-<div class="price">দাম: নির্ধারিত হবে</div>
-<button onclick="order('Diesel')">অর্ডার করুন</button>
+<p class="price">৳ [দাম] / লিটার</p>
+<input type="number" min="1" value="1" id="qty3">
+<button onclick="addCart('Diesel','qty3')">Add to Cart</button>
+</div>
+</div>
+
+<div class="product" data-name="lubricant">
+<img src="https://images.unsplash.com/photo-1635773054018-9c1a1e9a4b47?w=500" alt="Engine Oil">
+<div class="details">
+<h3>Engine Oil</h3>
+<p class="price">৳ [দাম] / বোতল</p>
+<input type="number" min="1" value="1" id="qty4">
+<button onclick="addCart('Engine Oil','qty4')">Add to Cart</button>
+</div>
 </div>
 
 </div>
 
 <script>
-function order(product){
- alert(product+" নির্বাচিত হয়েছে!");
+let cartCount = 0;
+let cart = [];
+
+function addCart(name,id){
+    let quantity = Number(document.getElementById(id).value);
+
+    if(!Number.isInteger(quantity) || quantity < 1){
+        alert("সঠিক পরিমাণ লিখুন");
+        return;
+    }
+
+    let existing = cart.find(item => item.name === name);
+
+    if(existing){
+        existing.quantity += quantity;
+    }else{
+        cart.push({name,quantity});
+    }
+
+    cartCount += quantity;
+    document.getElementById("cartCount").innerText = cartCount;
+
+    alert(name + " Cart-এ যোগ হয়েছে!");
+}
+
+function searchProducts(){
+    let value = document.getElementById("search").value.toLowerCase();
+
+    document.querySelectorAll(".product").forEach(product=>{
+        let name = product.dataset.name;
+        product.style.display = name.includes(value) ? "block" : "none";
+    });
 }
 </script>
 
