@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oil Mart Settings</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ padding:20px;
+ background:#080f1e;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+.header{
+ text-align:center;
+ padding:25px 0;
+}
+.header h2{color:#00e5a0}
+.section{
+ background:#15243a;
+ border:1px solid #263b55;
+ border-radius:14px;
+ padding:17px;
+ margin:15px 0;
+}
+.item{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:13px 0;
+ border-bottom:1px solid #34465e;
+}
+.item:last-child{border:0}
+button{
+ background:#00d995;
+ color:#061326;
+ border:0;
+ padding:10px 15px;
+ border-radius:8px;
+ font-weight:bold;
+}
+a{color:#00e5a0;text-decoration:none}
+small{color:#aab6c5}
+input[type=checkbox]{
+ width:20px;height:20px;
+ accent-color:#00d995;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+ <h2>⚙️ Oil Mart Settings</h2>
+ <small>Manage your application</small>
+</div>
+
+<div class="section">
+ <h3>Appearance</h3>
+
+ <div class="item">
+  <span>Dark Theme</span>
+  <input type="checkbox" id="darkMode" checked>
+ </div>
+</div>
+
+<div class="section">
+ <h3>Information</h3>
+
+ <div class="item">
+  <span>App Name</span>
+  <b>Oil Mart</b>
+ </div>
+
+ <div class="item">
+  <span>Version</span>
+  <b>1.0.0</b>
+ </div>
+
+ <div class="item">
+  <span>Developer</span>
+  <b>Oil Mart Team</b>
+ </div>
+</div>
+
+<div class="section">
+ <h3>Contact Us</h3>
+ <p>Contact: Add your phone number</p>
+ <p>Email: Add your email</p>
+</div>
+
+<div class="section">
+ <h3>About</h3>
+ <p>
+ Welcome to Oil Mart. Your convenient fuel
+ ordering platform.
+ </p>
+</div>
+
+<div style="text-align:center;margin-top:25px">
+ <button onclick="location.href='index.html'">
+  ← Back to Home
+ </button>
+</div>
+
+<script>
+const toggle=document.getElementById("darkMode");
+
+toggle.checked=localStorage.getItem("oilDarkMode")!=="false";
+
+toggle.addEventListener("change",()=>{
+ localStorage.setItem("oilDarkMode",toggle.checked);
+ alert("Theme preference saved.");
+});
+</script>
+
+</body>
+</html>
