@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Oil Mart Order</title>
+<title>Oil Mart - Order</title>
+
 <style>
 *{box-sizing:border-box}
 body{
@@ -19,34 +20,40 @@ body{
 }
 h2{text-align:center;color:#00e5a0}
 label{display:block;margin-top:14px}
-input,select{
+input,select,textarea{
  width:100%;padding:13px;margin-top:7px;
  background:#0b1729;color:white;
- border:1px solid #34465e;border-radius:9px;
+ border:1px solid #34465e;
+ border-radius:9px;
 }
+textarea{height:75px}
 button{
  width:100%;padding:14px;margin-top:20px;
  background:#00d995;color:#061326;
- border:0;border-radius:9px;font-weight:bold;
+ border:0;border-radius:9px;
+ font-weight:bold;
 }
-#result{margin-top:15px;color:#00e5a0}
+.back{background:#263b55;color:white}
+.note{color:#aab6c5;font-size:13px}
 </style>
 </head>
+
 <body>
 
 <div class="container">
-<h2>🛒 Place Your Order</h2>
+
+<h2>🛢️ Oil Mart Order</h2>
 
 <form id="orderForm">
 
 <label>Customer Name</label>
-<input id="name" required>
+<input id="name" required placeholder="Your name">
 
 <label>Mobile Number</label>
-<input id="phone" type="tel" required>
+<input id="phone" type="tel" required placeholder="01XXXXXXXXX">
 
 <label>Delivery Address</label>
-<input id="address" required>
+<textarea id="address" required placeholder="Your full address"></textarea>
 
 <label>Select Fuel</label>
 <select id="fuel">
@@ -56,16 +63,22 @@ button{
 </select>
 
 <label>Quantity (Liter)</label>
-<input id="liter" type="number" min="1" required>
+<input id="liter" type="number" min="1" step="1" required placeholder="Enter quantity">
 
-<button type="submit">Save Order</button>
+<p class="note">
+দাম ও সরবরাহের বিষয়টি WhatsApp-এ নিশ্চিত করা হবে।
+</p>
+
+<button type="submit">
+Confirm Order on WhatsApp
+</button>
+
 </form>
 
-<div id="result"></div>
-
-<button onclick="location.href='index.html'">
-Back to Home
+<button class="back" onclick="location.href='index.html'">
+← Back to Home
 </button>
+
 </div>
 
 <script>
@@ -74,31 +87,55 @@ document.getElementById("orderForm")
 
 e.preventDefault();
 
+const name=document.getElementById("name").value.trim();
+const phone=document.getElementById("phone").value.trim();
+const address=document.getElementById("address").value.trim();
+const fuel=document.getElementById("fuel").value;
+const liter=Number(document.getElementById("liter").value);
+
+if(!name || !phone || !address || liter<=0){
+ alert("সব তথ্য সঠিকভাবে পূরণ করুন।");
+ return;
+}
+
 const order={
-id:Date.now(),
-name:document.getElementById("name").value,
-phone:document.getElementById("phone").value,
-address:document.getElementById("address").value,
-fuel:document.getElementById("fuel").value,
-liter:document.getElementById("liter").value,
-date:new Date().toLocaleString(),
-status:"Pending"
+ id:Date.now(),
+ name:name,
+ phone:phone,
+ address:address,
+ fuel:fuel,
+ liter:liter,
+ date:new Date().toLocaleString(),
+ status:"Pending"
 };
 
+// Save order locally
 let orders=JSON.parse(
-localStorage.getItem("oilMartOrders")||"[]"
+ localStorage.getItem("oilMartOrders")||"[]"
 );
 
 orders.push(order);
 
 localStorage.setItem(
-"oilMartOrders",JSON.stringify(orders)
+ "oilMartOrders",
+ JSON.stringify(orders)
 );
 
-document.getElementById("result").innerText=
-"Order saved successfully!";
+// WhatsApp message
+const message=
+"🛢️ OIL MART ORDER\n\n"+
+"👤 Name: "+name+"\n"+
+"📱 Phone: "+phone+"\n"+
+"📍 Address: "+address+"\n"+
+"⛽ Fuel: "+fuel+"\n"+
+"🧴 Quantity: "+liter+" Liter\n"+
+"📅 Date: "+order.date+"\n"+
+"📌 Status: Pending";
 
-this.reset();
+const whatsapp="https://wa.me/8801998359030?text="+
+encodeURIComponent(message);
+
+window.location.href=whatsapp;
 
 });
 </script>
