@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oil Mart</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ background:#080f1e;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+.container{text-align:center}
+.logo{
+ width:110px;
+ height:110px;
+ margin:auto;
+ background:#00d995;
+ border-radius:30px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:55px;
+ animation:pulse 1.5s infinite;
+}
+h1{
+ color:#00e5a0;
+ letter-spacing:3px;
+ margin-top:25px;
+}
+p{color:#aab6c5}
+.loader{
+ width:180px;
+ height:5px;
+ background:#263b55;
+ margin:30px auto;
+ border-radius:10px;
+ overflow:hidden;
+}
+.progress{
+ width:0%;
+ height:100%;
+ background:#00e5a0;
+ animation:load 2.5s linear forwards;
+}
+@keyframes load{
+ to{width:100%}
+}
+@keyframes pulse{
+ 50%{transform:scale(1.08)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">⛽</div>
+
+<h1>OIL MART</h1>
+<p>Your Trusted Fuel Partner</p>
+
+<div class="loader">
+<div class="progress"></div>
+</div>
+
+<p>Loading Experience...</p>
+
+</div>
+
+<script>
+setTimeout(function(){
+ window.location.href="index.html";
+},2700);
+</script>
+
+</body>
+</html>
