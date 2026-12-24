@@ -1,63 +1,120 @@
 
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101827">
 <title>Oil Mart</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#101827;color:white;font-family:Arial,sans-serif}
-header{padding:18px;background:#172438;font-size:24px;font-weight:bold}
-.slider{height:210px;margin:15px;overflow:hidden;border-radius:16px}
-.slides{display:flex;width:400%;height:100%;animation:slide 12s infinite}
-.slides img{width:25%;height:100%;object-fit:cover}
-@keyframes slide{
-0%,20%{transform:translateX(0)}
-25%,45%{transform:translateX(-25%)}
-50%,70%{transform:translateX(-50%)}
-75%,95%{transform:translateX(-75%)}
-100%{transform:translateX(0)}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#080f1e;
+ color:white;
 }
-h2{padding:15px}
-.products{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:15px}
-.product{background:#1d2b40;padding:12px;border-radius:14px}
-.product img{width:100%;height:120px;object-fit:cover;border-radius:10px}
-.product h3{margin:10px 0}
-.price{color:#39dfa0;font-size:20px;font-weight:bold}
-button{width:100%;padding:12px;background:#16a875;color:white;border:0;border-radius:9px;margin-top:10px}
+header{
+ padding:25px 18px;
+ background:#15243a;
+ text-align:center;
+}
+header h1{color:#00e5a0}
+header p{color:#aab6c5}
+.container{padding:20px}
+.welcome{
+ background:linear-gradient(135deg,#006b52,#15243a);
+ padding:25px;
+ border-radius:18px;
+}
+.welcome h2{font-size:25px}
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:14px;
+ margin-top:20px;
+}
+.card{
+ background:#15243a;
+ padding:20px 10px;
+ border-radius:14px;
+ text-align:center;
+ border:1px solid #263b55;
+}
+.card span{font-size:30px}
+.card h3{font-size:15px}
+a{color:white;text-decoration:none}
+footer{
+ position:fixed;
+ bottom:0;
+ left:0;
+ width:100%;
+ display:flex;
+ justify-content:space-around;
+ background:#15243a;
+ padding:15px 5px;
+ border-top:1px solid #34465e;
+}
+footer a{font-size:13px;color:#00e5a0}
 </style>
 </head>
+
 <body>
-<header>🛢️ OIL MART</header>
 
-<div class="slider">
-<div class="slides">
-<img src="slide1.jpg" alt="Slide 1">
-<img src="slide2.jpg" alt="Slide 2">
-<img src="slide3.jpg" alt="Slide 3">
-<img src="slide4.jpg" alt="Slide 4">
+<header>
+<h1>⛽ OIL MART</h1>
+<p>Your Trusted Fuel Partner</p>
+</header>
+
+<div class="container">
+
+<div class="welcome">
+<h2>Welcome to Oil Mart!</h2>
+<p>Your convenient fuel ordering platform.</p>
+<a href="products.html">Explore Products →</a>
+</div>
+
+<h2>Our Services</h2>
+
+<div class="grid">
+
+<a href="products.html">
+<div class="card">
+<span>⛽</span>
+<h3>Products</h3>
+</div>
+</a>
+
+<a href="order.html">
+<div class="card">
+<span>🛒</span>
+<h3>Order Fuel</h3>
+</div>
+</a>
+
+<a href="contact.html">
+<div class="card">
+<span>📞</span>
+<h3>Contact Us</h3>
+</div>
+</a>
+
+<a href="settings.html">
+<div class="card">
+<span>⚙️</span>
+<h3>Settings</h3>
+</div>
+</a>
+
 </div>
 </div>
 
-<h2>Our Products</h2>
-<div class="products" id="products"></div>
+<footer>
+<a href="index.html">🏠 Home</a>
+<a href="products.html">⛽ Products</a>
+<a href="order.html">🛒 Order</a>
+<a href="contact.html">📞 Contact</a>
+</footer>
 
-<script>
-const products=[
-{name:"Product 1",price:120,image:"product1.jpg"},
-{name:"Product 2",price:150,image:"product2.jpg"}
-];
-
-document.getElementById("products").innerHTML=products.map(p=>`
-<div class="product">
-<img src="${p.image}" alt="${p.name}">
-<h3>${p.name}</h3>
-<div class="price">৳${p.price}</div>
-<button onclick="alert('Order form coming soon')">Order Now</button>
-</div>
-`).join("");
-</script>
 </body>
 </html>
